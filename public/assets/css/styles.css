@@ -97,7 +97,7 @@ a { color: inherit; }
 
 .section-name { font-weight: 700; font-size: 1.05rem; }
 
-.icon-button, .user-icon {
+.icon-button {
     display: grid;
     place-items: center;
     flex: 0 0 44px;
@@ -106,10 +106,8 @@ a { color: inherit; }
     border: 1px solid var(--line);
     border-radius: 9px;
     background: #fff;
+    cursor: pointer;
 }
-
-.icon-button { cursor: pointer; }
-.user-icon { margin-left: auto; border-radius: 50%; background: var(--soft); }
 
 main {
     width: min(100%, 1180px);

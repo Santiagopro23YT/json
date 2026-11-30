@@ -1,8 +1,13 @@
 export const matriculaVista = {
     nombre: 'Matrículas', singular: 'matrícula', articulo: 'la', icono: 'user-round', descripcion: 'Inscripciones a cursos',
     campos: [
-        { nombre: 'aprendizId', etiqueta: 'Aprendiz' },
-        { nombre: 'cursoId', etiqueta: 'Curso' },
+        // Los cursos se filtran por la ficha del aprendiz seleccionado.
+        { nombre: 'aprendizId', etiqueta: 'Aprendiz', grupo: registro => registro.fichaId },
+        {
+            nombre: 'cursoId', etiqueta: 'Curso', grupo: registro => registro.fichaId, filtradoPor: 'aprendizId',
+            sinOpcionesFiltradas: 'No hay cursos en la ficha de este aprendiz',
+            mensajeFiltro: 'Selecciona un curso de la ficha del aprendiz.',
+        },
     ],
     etiqueta: (registro, catalogos, describir) => `${describir('aprendices', registro.aprendizId, catalogos)} — ${describir('cursos', registro.cursoId, catalogos)}`,
     columnas: [
