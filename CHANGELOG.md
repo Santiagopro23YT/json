@@ -3,21 +3,37 @@
 Los cambios se agrupan por su fecha en Git. Los identificadores corresponden a
 commits del repositorio.
 
-## Sin publicar
+## 2026-11-29
 
-- **Validación de formato.** Los campos de texto tienen longitud máxima y se
-  validan los formatos de documento (dígitos o pasaporte alfanumérico), nombres,
-  código de programa y número de ficha. Los espacios repetidos se normalizan.
-- **Matrículas filtradas por ficha.** El selector de cursos solo muestra los
-  cursos de la ficha del aprendiz seleccionado.
-- **Mensajes desacoplados.** Los mensajes de error se definen en la
-  configuración de cada campo y el error de conexión muestra la URL real de la API.
-- **Manifiesto del servidor.** Se añadió la descripción y se retiró la entrada
-  `main`, que apuntaba a un archivo inexistente.
-- **Barra superior simplificada.** Se retiró el ícono de usuario, que no tenía
-  ninguna función y aparentaba ser un botón.
-- **Arquitectura documentada.** Se describieron la configuración de los campos,
-  las reglas de formato y el filtro de cursos en matrículas.
+- **`ee4163a` · Documentación de la interfaz.** Se describieron las propiedades
+  de ejemplo, indicación y ayuda de los campos, las variables de apariencia y el
+  selector de modo.
+- **`6c13ec7` · Modo oscuro.** Botón en la barra superior para elegir entre modo
+  claro y oscuro. La elección se recuerda y, sin elección guardada, se usa la
+  preferencia del sistema. El logo se muestra en blanco en el modo oscuro.
+- **`87b4516` · Formularios, listados y navegación.** Ejemplos dentro de los
+  campos, indicaciones en los selectores y marca "(opcional)". Búsqueda, orden
+  por columna, número de registros, acciones de fila con ícono y estados vacíos
+  con botón para registrar. Ruta "Módulo › Pantalla" en la barra superior,
+  contadores en el inicio, aviso al salir de un formulario con cambios, avisos
+  con íconos y confirmación de eliminación en rojo. Colores, espaciados,
+  grosores de letra e íconos unificados en variables y máscaras CSS.
+- **`ea94fe3` · Eliminaciones bloqueadas más claras.** Los mensajes indican
+  cuántos registros relacionados impiden eliminar y qué hacer para continuar.
+- **`cdb6766` · Logo optimizado.** El logo pasó de 602 KB a 6 KB sin pérdida
+  visible.
+- **`00c742c` · Arquitectura documentada.** Se describieron la configuración de
+  los campos, las reglas de formato y el filtro de cursos en matrículas.
+- **`6c9cb36` · Barra superior simplificada.** Se retiró el ícono de usuario,
+  que no tenía ninguna función y aparentaba ser un botón.
+- **`158d564` · Manifiesto del servidor.** Se añadió la descripción y se retiró
+  la entrada `main`, que apuntaba a un archivo inexistente.
+- **`b981257` · Matrículas filtradas por ficha.** El selector de cursos solo
+  muestra los cursos de la ficha del aprendiz seleccionado.
+- **`bafc1d3` · Validación de formato.** Los campos de texto tienen longitud
+  máxima y se validan los formatos de documento, nombres, código de programa y
+  número de ficha. Los mensajes de error se definen en la configuración de cada
+  campo y el error de conexión muestra la URL real de la API.
 
 ## 2026-11-25
 

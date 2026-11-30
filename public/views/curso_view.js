@@ -1,9 +1,10 @@
 export const cursoVista = {
     nombre: 'Cursos', singular: 'curso', articulo: 'el', icono: 'book-open', descripcion: 'Oferta de cursos',
+    ayudaVacio: 'Cada curso pertenece a una ficha y tiene un instructor asignado.',
     campos: [
-        { nombre: 'nombre', etiqueta: 'Nombre del curso', maxLongitud: 100 },
-        { nombre: 'fichaId', etiqueta: 'Ficha de formación' },
-        { nombre: 'instructorId', etiqueta: 'Instructor' },
+        { nombre: 'nombre', etiqueta: 'Nombre del curso', maxLongitud: 100, ejemplo: 'Fundamentos de Java' },
+        { nombre: 'fichaId', etiqueta: 'Ficha de formación', indicacion: 'Selecciona la ficha del curso' },
+        { nombre: 'instructorId', etiqueta: 'Instructor', indicacion: 'Selecciona el instructor del curso' },
     ],
     etiqueta: registro => registro.nombre,
     columnas: [
