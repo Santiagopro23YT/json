@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-/* Paleta del aplicativo. */
+/* Paleta del modo claro. tema_inicial.js fija data-tema antes de pintar la página. */
 :root {
     color-scheme: light;
     font-family: "Segoe UI", system-ui, sans-serif;
@@ -49,6 +49,41 @@
 
     color: var(--text);
     background: var(--bg);
+}
+
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+
+    --bg: #121614;
+    --surface: #171c19;
+    --soft: #1d2420;
+    --text: #e6ebe7;
+    --muted: #a3ada6;
+    --subtle: #87918a;
+    --line: #2c352f;
+    --input-line: #46524a;
+    --input-line-hover: #66736a;
+    --accent: #5fc42a;
+    --green: #2e7d0b;
+    --green-hover: #276a08;
+    --on-green: #ffffff;
+    --active: #1f3318;
+    --active-text: #c9ecb5;
+    --welcome-bg: #18231a;
+    --welcome-line: #2a3d2a;
+    --card-hover: #1a221c;
+    --error: #f87171;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --on-danger: #ffffff;
+    --error-bg: #3a1717;
+    --error-text: #fecaca;
+    --focus: #5fc42a;
+    --focus-ring: rgb(95 196 42 / 25%);
+    --disabled-bg: #232a26;
+    --disabled-text: #87918a;
+    --backdrop: rgb(0 0 0 / 55%);
+    --logo-filter: brightness(0) invert(1);
 }
 
 * { box-sizing: border-box; }
@@ -168,6 +203,8 @@ a { color: inherit; }
     cursor: pointer;
 }
 
+.tema-boton { margin-left: auto; }
+
 main {
     width: min(100%, 1180px);
     margin: 0 auto;
@@ -223,6 +260,7 @@ h2 { font-size: 1.18rem; }
 .card-title { display: block; font-weight: 700; }
 .card-description { display: block; margin-top: var(--space-1); font-size: .875rem; color: var(--muted); }
 .card-count { display: block; margin-top: var(--space-1); font-size: .8125rem; font-weight: 600; color: var(--green); }
+:root[data-tema="oscuro"] .card-count { color: var(--accent); }
 .module-card:active { background: var(--active); }
 
 .button {

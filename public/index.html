@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#ffffff">
     <title>Inicio | Sistema de gestión académica</title>
+    <script src="./tema_inicial.js"></script>
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script type="module" src="./app.js"></script>
 </head>
@@ -25,6 +26,9 @@
                     <span class="icon" style="-webkit-mask-image: url('./assets/icons/menu.png'); mask-image: url('./assets/icons/menu.png'); width: 22px; height: 22px" aria-hidden="true"></span>
                 </button>
                 <span id="seccion-actual" class="section-name">Inicio</span>
+                <button type="button" id="alternar-tema" class="icon-button tema-boton" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+                    <span class="icon" style="-webkit-mask-image: url('./assets/icons/moon.svg'); mask-image: url('./assets/icons/moon.svg'); width: 20px; height: 20px" aria-hidden="true"></span>
+                </button>
             </header>
             <main id="contenido" tabindex="-1"></main>
         </div>

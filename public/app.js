@@ -3,6 +3,7 @@ import { modulos } from './config/modulos.js';
 import { mostrarDashboard } from './views/dashboard_view.js';
 import { NavegacionView } from './views/navegacion_view.js';
 import { crearPresentacion } from './views/presentacion.js';
+import { TemaView } from './views/tema_view.js';
 
 const contenido = document.querySelector('#contenido');
 const entidades = Object.fromEntries(modulos.map(({ id, reglas }) => [id, reglas]));
@@ -24,6 +25,7 @@ const inicio = {
 };
 const secciones = [inicio, ...seccionesModulo];
 const navegacion = new NavegacionView(document, contenido, secciones);
+new TemaView(document);
 
 const MENSAJE_SIN_GUARDAR = 'Tienes cambios sin guardar. ¿Quieres salir de todos modos?';
 
