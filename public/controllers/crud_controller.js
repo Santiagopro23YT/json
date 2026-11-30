@@ -80,7 +80,11 @@ export class CrudController {
         const camposFormulario = campos.map(campo => {
             const coleccion = this.modelo.referencias[campo.nombre];
             if (!coleccion) return campo;
-            const opciones = this.vista.presentacion.opcionesRelacion(coleccion, catalogos);
+            const opciones = this.vista.presentacion.opcionesRelacion(coleccion, catalogos).map(opcion =>
+                campo.grupo
+                    ? { ...opcion, grupo: String(campo.grupo(catalogos[coleccion].get(opcion.valor)) ?? '') }
+                    : opcion
+            );
             const fija = Boolean(id && campo.fija);
             if (opciones.length === 0) {
                 errorCatalogo ??= catalogoVacio ?? `Faltan registros en ${this.vista.presentacion.nombre(coleccion)}. Agrégalos para continuar.`;
@@ -106,19 +110,15 @@ export class CrudController {
 
         const datos = {};
         const errores = {};
-        for (const campo of this.camposFormulario) {
-            const { nombre, etiqueta, opciones, opcional, numerico, fija, mayusculas } = campo;
+        for (const { nombre, fija, mayusculas, multilinea } of this.camposFormulario) {
             let valor = String((fija ? this.edicion?.[nombre] : valores[nombre]) ?? '').trim();
+            if (!multilinea) valor = valor.replace(/\s+/g, ' ');
             if (mayusculas) valor = valor.toUpperCase();
             datos[nombre] = valor;
-
-            if (opciones && !opciones.some(opcion => opcion.valor === valor)) {
-                errores[nombre] = `Selecciona ${etiqueta.toLowerCase()}.`;
-            } else if (!valor && !opcional) {
-                errores[nombre] = etiqueta === 'Número de documento' ? 'Ingresa el número de documento.' : 'Completa este campo.';
-            } else if (numerico && !/^\d+$/.test(valor)) {
-                errores[nombre] = 'Ingresa un número de ficha con solo dígitos.';
-            }
+        }
+        for (const campo of this.camposFormulario) {
+            const error = this.validarCampo(campo, datos);
+            if (error) errores[campo.nombre] = error;
         }
 
         this.vista.mensaje('');
@@ -136,6 +136,25 @@ export class CrudController {
             this.vista.bloquearGuardado(false);
             this.ocupado = false;
         }
+    }
+
+    validarCampo(campo, datos) {
+        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato, filtradoPor } = campo;
+        const valor = datos[nombre];
+
+        if (opciones) {
+            const seleccion = opciones.find(opcion => opcion.valor === valor);
+            if (!seleccion) return `Selecciona ${etiqueta.toLowerCase()}.`;
+            if (filtradoPor) {
+                const origen = this.camposFormulario.find(otro => otro.nombre === filtradoPor);
+                const grupoOrigen = origen.opciones.find(opcion => opcion.valor === datos[filtradoPor])?.grupo;
+                if (grupoOrigen !== undefined && seleccion.grupo !== grupoOrigen) return campo.mensajeFiltro;
+            }
+            return undefined;
+        }
+        if (!valor) return opcional ? undefined : mensajeVacio ?? 'Completa este campo.';
+        if (maxLongitud && valor.length > maxLongitud) return `Usa como máximo ${maxLongitud} caracteres.`;
+        return formato?.(valor, datos);
     }
 
     mensajeExito(accion) {

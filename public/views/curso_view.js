@@ -1,7 +1,7 @@
 export const cursoVista = {
     nombre: 'Cursos', singular: 'curso', articulo: 'el', icono: 'book-open', descripcion: 'Oferta de cursos',
     campos: [
-        { nombre: 'nombre', etiqueta: 'Nombre del curso' },
+        { nombre: 'nombre', etiqueta: 'Nombre del curso', maxLongitud: 100 },
         { nombre: 'fichaId', etiqueta: 'Ficha de formación' },
         { nombre: 'instructorId', etiqueta: 'Instructor' },
     ],

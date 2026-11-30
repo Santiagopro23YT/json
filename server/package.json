@@ -1,8 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Servidor JSON Server que publica la interfaz y la API REST del sistema de gestión académica.",
   "scripts": {
     "start": "json-server db.json --host localhost --port 3000 --static ../public",
     "test": "echo \"Error: no test specified\" && exit 1"

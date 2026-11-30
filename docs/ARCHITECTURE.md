@@ -14,7 +14,7 @@ origen y persiste los registros en [`server/db.json`](../server/db.json).
 | `public/controllers/` | Coordinación de vistas y modelos. El controlador CRUD compartido procesa eventos, valida formularios y coordina respuestas y errores. |
 | `public/views/` | Formularios, listados, detalles, confirmaciones y mensajes. Incluye las vistas del Dashboard y de navegación. |
 | `public/services/` | Cliente HTTP compartido para las peticiones a JSON Server y el tratamiento de errores. |
-| `public/utils/` y `public/assets/` | Utilidades del DOM y recursos estáticos como estilos, logo e iconos. |
+| `public/utils/` y `public/assets/` | Utilidades del DOM, reglas de formato reutilizables (`formatos.js`) y recursos estáticos como estilos, logo e iconos. |
 | `server/` | Manifiesto de npm, archivo de bloqueo y base JSON. El comando de arranque sirve `public/` como directorio estático. |
 
 Cada módulo académico tiene un `modulo_model.js`, un
@@ -25,6 +25,37 @@ con los componentes CRUD compartidos.
 El flujo de escritura es **vista → controlador → modelo → cliente HTTP →
 JSON Server**. La interfaz presenta el resultado y conserva los valores del
 formulario si hay un error.
+
+## Configuración de los campos
+
+Cada vista declara sus campos en `campos`. El controlador CRUD compartido
+normaliza los valores (recorta los extremos, reduce los espacios repetidos en
+campos de una línea y aplica mayúsculas cuando se indica) y luego los valida con
+estas propiedades:
+
+| Propiedad | Uso |
+|---|---|
+| `opcional` | Permite dejar el campo vacío. |
+| `mensajeVacio` | Mensaje propio cuando un campo obligatorio está vacío. |
+| `maxLongitud` | Longitud máxima. También fija el atributo `maxlength` del control. |
+| `formato(valor, datos)` | Regla que devuelve un mensaje si el valor no es válido. Recibe los demás valores del formulario. |
+| `grupo(registro)` | En un selector, calcula el grupo de cada opción a partir del registro relacionado. |
+| `filtradoPor` | En un selector, muestra solo las opciones del mismo grupo que la opción elegida en el campo indicado. |
+| `mensajeFiltro` y `sinOpcionesFiltradas` | Mensaje si la selección no coincide con el grupo y texto cuando no hay opciones para el grupo. |
+
+Reglas de formato vigentes:
+
+| Campo | Regla |
+|---|---|
+| Número de documento | CC, TI y CE: de 5 a 12 dígitos. Pasaporte: de 5 a 15 letras o dígitos. |
+| Nombres y apellidos | Letras, espacios, apóstrofos, puntos o guiones; hasta 60 caracteres. |
+| Código de programa | Letras, dígitos o guiones sin espacios; hasta 20 caracteres. |
+| Nombre de programa y de curso | Hasta 120 y 100 caracteres. |
+| Número de ficha | Solo dígitos; hasta 10. |
+| Observación de calificación | Opcional; hasta 500 caracteres. |
+
+En el formulario de matrículas, el selector de cursos permanece bloqueado hasta
+elegir un aprendiz y luego muestra solo los cursos de su ficha.
 
 ## Entidades y relaciones
 

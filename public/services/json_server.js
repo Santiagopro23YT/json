@@ -12,7 +12,7 @@ export async function solicitar(path, metodo = 'GET', datos, noEncontrado) {
             }),
         });
     } catch {
-        throw new Error('No se pudo conectar con JSON Server en el puerto 3000.');
+        throw new Error(`No se pudo conectar con JSON Server en ${API_URL}.`);
     }
     if (respuesta.status === 404 && noEncontrado) throw new Error(noEncontrado);
     if (!respuesta.ok) throw new Error('El servicio de datos no pudo completar la operación.');
