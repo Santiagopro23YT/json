@@ -46,9 +46,12 @@ estas propiedades:
 | `ejemplo` | Texto de ejemplo (placeholder) de un campo de texto. Puede ser una función que recibe los valores del formulario. |
 | `ejemploSegun` | Campo cuyo cambio actualiza el ejemplo, como el tipo de documento para el número de documento. |
 | `indicacion` | Primera opción de un selector, por ejemplo "Selecciona la ficha del aprendiz". |
+| `conArticulo` | Nombre del campo con su artículo, como "la ficha de formación", para los mensajes "Selecciona…" y "Selecciona primero…". |
 
 Cada vista define además `ayudaVacio`, la frase que acompaña al estado vacío
-del listado. Los campos opcionales muestran "(opcional)" junto a su etiqueta.
+del listado. Cada modelo que otros registros referencian define
+`mensajeReferencia`, el aviso que aparece si el registro seleccionado se
+elimina mientras se completa un formulario. Los campos opcionales muestran "(opcional)" junto a su etiqueta.
 
 ## Apariencia
 
