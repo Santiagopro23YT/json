@@ -1,10 +1,22 @@
 # Historial de cambios
 
 Los cambios se agrupan por su fecha en Git. Los identificadores corresponden a
-commits del repositorio.
+commits del repositorio. Cada versión publicada indica qué fechas incluye.
+
+## Versión 1.0.0
+
+Primera versión estable del aplicativo. Incluye todos los cambios hasta el
+2026-11-30: los siete módulos académicos con sus reglas entre registros, la
+validación de formato, las mejoras de formularios y listados, el modo claro y
+oscuro, y la documentación de instalación, arquitectura y colaboración.
+Consulta las [limitaciones conocidas](README.md#limitaciones-conocidas) de esta
+versión.
 
 ## 2026-11-30
 
+- **`13fa56b` · Funcionalidades y pruebas aisladas documentadas.** Se listaron
+  las funcionalidades en el README, se explicó cómo probar con una copia de
+  `db.json` y se ajustó el formato de descripción de los Pull Requests.
 - **`c54a663` · Plantilla de datos excluida.** Se añadió `plantilla.txt` a
   `.gitignore` para no publicar los datos de ejemplo locales.
 - **`cd4a293` · Historial fechado.** Se registró la corrección de mensajes con
