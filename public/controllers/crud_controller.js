@@ -106,19 +106,15 @@ export class CrudController {
 
         const datos = {};
         const errores = {};
-        for (const campo of this.camposFormulario) {
-            const { nombre, etiqueta, opciones, opcional, numerico, fija, mayusculas } = campo;
+        for (const { nombre, fija, mayusculas, multilinea } of this.camposFormulario) {
             let valor = String((fija ? this.edicion?.[nombre] : valores[nombre]) ?? '').trim();
+            if (!multilinea) valor = valor.replace(/\s+/g, ' ');
             if (mayusculas) valor = valor.toUpperCase();
             datos[nombre] = valor;
-
-            if (opciones && !opciones.some(opcion => opcion.valor === valor)) {
-                errores[nombre] = `Selecciona ${etiqueta.toLowerCase()}.`;
-            } else if (!valor && !opcional) {
-                errores[nombre] = etiqueta === 'Número de documento' ? 'Ingresa el número de documento.' : 'Completa este campo.';
-            } else if (numerico && !/^\d+$/.test(valor)) {
-                errores[nombre] = 'Ingresa un número de ficha con solo dígitos.';
-            }
+        }
+        for (const campo of this.camposFormulario) {
+            const error = this.validarCampo(campo, datos);
+            if (error) errores[campo.nombre] = error;
         }
 
         this.vista.mensaje('');
@@ -136,6 +132,18 @@ export class CrudController {
             this.vista.bloquearGuardado(false);
             this.ocupado = false;
         }
+    }
+
+    validarCampo(campo, datos) {
+        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato } = campo;
+        const valor = datos[nombre];
+
+        if (opciones) {
+            return opciones.some(opcion => opcion.valor === valor) ? undefined : `Selecciona ${etiqueta.toLowerCase()}.`;
+        }
+        if (!valor) return opcional ? undefined : mensajeVacio ?? 'Completa este campo.';
+        if (maxLongitud && valor.length > maxLongitud) return `Usa como máximo ${maxLongitud} caracteres.`;
+        return formato?.(valor, datos);
     }
 
     mensajeExito(accion) {

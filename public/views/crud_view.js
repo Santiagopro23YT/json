@@ -119,7 +119,7 @@ export class CrudView {
         const campos = elemento('div', 'fields');
 
         for (const campo of configuracion) {
-            const { nombre, etiqueta, opciones, multilinea, opcional, numerico, sinOrtografia, deshabilitada } = campo;
+            const { nombre, etiqueta, opciones, multilinea, opcional, numerico, sinOrtografia, deshabilitada, maxLongitud } = campo;
             const grupo = elemento('div', this.referencias[nombre] || multilinea ? 'field field-wide' : 'field');
             const label = elemento('label', '', etiqueta);
             label.htmlFor = nombre;
@@ -140,6 +140,7 @@ export class CrudView {
                 if (sinOrtografia) control.spellcheck = false;
             }
 
+            if (maxLongitud && !opciones) control.maxLength = maxLongitud;
             control.value = datos[nombre] ?? '';
             const error = elemento('span', 'field-error');
             error.id = `error-${nombre}`;

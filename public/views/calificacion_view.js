@@ -10,7 +10,7 @@ export const calificacionVista = {
     campos: [
         { nombre: 'matriculaId', etiqueta: 'Matrícula', fija: true },
         { nombre: 'resultado', etiqueta: 'Resultado', opciones: RESULTADOS },
-        { nombre: 'observacion', etiqueta: 'Observación', opcional: true, multilinea: true },
+        { nombre: 'observacion', etiqueta: 'Observación', opcional: true, multilinea: true, maxLongitud: 500 },
     ],
     etiqueta: (registro, catalogos, describir) => describir('matriculas', registro.matriculaId, catalogos),
     columnas: [
