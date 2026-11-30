@@ -241,7 +241,8 @@ export class CrudView {
                 ['editar', 'Editar', 'pencil'],
                 ['confirmar', 'Eliminar', 'trash-2', 'icon-action-danger'],
             ]) {
-                const control = botonIcono(accion, `${texto} a ${nombre}`, archivo, estilo, texto);
+                const { articulo, singular } = this.modulo;
+                const control = botonIcono(accion, `${texto} ${articulo} ${singular} ${nombre}`, archivo, estilo, texto);
                 control.dataset.id = String(registro.id);
                 acciones.append(control);
             }
@@ -327,7 +328,7 @@ export class CrudView {
         const grupo = origen.opciones.find(opcion => opcion.valor === valorOrigen)?.grupo;
         const visibles = grupo === undefined ? [] : campo.opciones.filter(opcion => opcion.grupo === grupo);
         const indicacion = !valorOrigen
-            ? `Selecciona primero ${origen.etiqueta.toLowerCase()}`
+            ? `Selecciona primero ${origen.conArticulo ?? origen.etiqueta.toLowerCase()}`
             : visibles.length ? campo.indicacion ?? 'Selecciona una opción' : campo.sinOpcionesFiltradas ?? 'No hay opciones disponibles';
         control.replaceChildren(new Option(indicacion, ''), ...visibles.map(opcion => new Option(opcion.etiqueta, opcion.valor)));
         control.value = visibles.some(opcion => opcion.valor === actual) ? actual : '';

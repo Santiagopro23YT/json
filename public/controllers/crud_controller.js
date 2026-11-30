@@ -143,12 +143,12 @@ export class CrudController {
     }
 
     validarCampo(campo, datos) {
-        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato, filtradoPor } = campo;
+        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato, filtradoPor, conArticulo } = campo;
         const valor = datos[nombre];
 
         if (opciones) {
             const seleccion = opciones.find(opcion => opcion.valor === valor);
-            if (!seleccion) return `Selecciona ${etiqueta.toLowerCase()}.`;
+            if (!seleccion) return `Selecciona ${conArticulo ?? etiqueta.toLowerCase()}.`;
             if (filtradoPor) {
                 const origen = this.camposFormulario.find(otro => otro.nombre === filtradoPor);
                 const grupoOrigen = origen.opciones.find(opcion => opcion.valor === datos[filtradoPor])?.grupo;

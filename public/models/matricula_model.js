@@ -2,6 +2,7 @@ import { mismoId, impedirSiHayRelacion } from './academico_model.js';
 
 export const matriculaModelo = {
     singular: 'matrícula',
+    mensajeReferencia: 'La matrícula seleccionada ya no está disponible.',
     referencias: { aprendizId: 'aprendices', cursoId: 'cursos' },
     unico: ['aprendizId', 'cursoId'],
     duplicado: 'El aprendiz ya está matriculado en este curso.',

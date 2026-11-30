@@ -5,7 +5,10 @@ export const aprendizVista = {
     ayudaVacio: 'Cada aprendiz pertenece a una ficha de formación.',
     campos: [
         ...crearIdentificacion({ documento: '1001234567', nombres: 'Juan David', apellidos: 'Pérez López' }),
-        { nombre: 'fichaId', etiqueta: 'Ficha de formación', indicacion: 'Selecciona la ficha del aprendiz' },
+        {
+            nombre: 'fichaId', etiqueta: 'Ficha de formación', indicacion: 'Selecciona la ficha del aprendiz',
+            conArticulo: 'la ficha de formación',
+        },
     ],
     etiqueta: nombrePersona,
     columnas: [

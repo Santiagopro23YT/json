@@ -2,6 +2,7 @@ import { cantidad } from './academico_model.js';
 
 export const programaModelo = {
     singular: 'programa',
+    mensajeReferencia: 'El programa seleccionado ya no está disponible.',
     unico: ['codigo'],
     duplicado: 'Ya existe un programa con este código.',
     dependencias: [['fichas', 'programaId', n =>
