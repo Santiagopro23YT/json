@@ -8,6 +8,8 @@ instructores, cursos, matrículas y calificaciones. Su objetivo es organizar el
 flujo académico desde la creación de un programa hasta el registro del resultado
 de una matrícula.
 
+**Versión actual:** 1.0.0. Consulta el [historial de cambios](CHANGELOG.md).
+
 ## Funcionalidades
 
 - Registro, consulta, edición y eliminación en los siete módulos académicos.
@@ -37,6 +39,18 @@ npm start
 ```
 
 Abre `http://localhost:3000/` en el navegador.
+
+## Limitaciones conocidas
+
+La versión 1.0.0 está pensada para uso académico y de demostración:
+
+- Las validaciones y reglas entre registros se ejecutan en el navegador. Una
+  petición directa a la API de JSON Server puede omitirlas.
+- No incluye pruebas automatizadas; los cambios se verifican manualmente en `qa`.
+- JSON Server es una herramienta de desarrollo y no está pensada para
+  producción ni para muchos usuarios simultáneos.
+- No hay inicio de sesión ni gestión de usuarios: cualquier persona con acceso
+  al aplicativo puede modificar los datos.
 
 ## Documentación
 
