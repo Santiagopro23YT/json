@@ -80,7 +80,11 @@ export class CrudController {
         const camposFormulario = campos.map(campo => {
             const coleccion = this.modelo.referencias[campo.nombre];
             if (!coleccion) return campo;
-            const opciones = this.vista.presentacion.opcionesRelacion(coleccion, catalogos);
+            const opciones = this.vista.presentacion.opcionesRelacion(coleccion, catalogos).map(opcion =>
+                campo.grupo
+                    ? { ...opcion, grupo: String(campo.grupo(catalogos[coleccion].get(opcion.valor)) ?? '') }
+                    : opcion
+            );
             const fija = Boolean(id && campo.fija);
             if (opciones.length === 0) {
                 errorCatalogo ??= catalogoVacio ?? `Faltan registros en ${this.vista.presentacion.nombre(coleccion)}. Agrégalos para continuar.`;
@@ -135,11 +139,18 @@ export class CrudController {
     }
 
     validarCampo(campo, datos) {
-        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato } = campo;
+        const { nombre, etiqueta, opciones, opcional, mensajeVacio, maxLongitud, formato, filtradoPor } = campo;
         const valor = datos[nombre];
 
         if (opciones) {
-            return opciones.some(opcion => opcion.valor === valor) ? undefined : `Selecciona ${etiqueta.toLowerCase()}.`;
+            const seleccion = opciones.find(opcion => opcion.valor === valor);
+            if (!seleccion) return `Selecciona ${etiqueta.toLowerCase()}.`;
+            if (filtradoPor) {
+                const origen = this.camposFormulario.find(otro => otro.nombre === filtradoPor);
+                const grupoOrigen = origen.opciones.find(opcion => opcion.valor === datos[filtradoPor])?.grupo;
+                if (grupoOrigen !== undefined && seleccion.grupo !== grupoOrigen) return campo.mensajeFiltro;
+            }
+            return undefined;
         }
         if (!valor) return opcional ? undefined : mensajeVacio ?? 'Completa este campo.';
         if (maxLongitud && valor.length > maxLongitud) return `Usa como máximo ${maxLongitud} caracteres.`;

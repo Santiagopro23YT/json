@@ -149,6 +149,15 @@ export class CrudView {
             campos.append(grupo);
         }
 
+        for (const campo of configuracion.filter(({ filtradoPor }) => filtradoPor)) {
+            const origen = configuracion.find(({ nombre }) => nombre === campo.filtradoPor);
+            const controlOrigen = campos.querySelector(`#${origen.nombre}`);
+            const control = campos.querySelector(`#${campo.nombre}`);
+            const actualizar = () => this.filtrarOpciones(control, campo, origen, controlOrigen.value);
+            controlOrigen.addEventListener('change', actualizar);
+            actualizar();
+        }
+
         this.guardarBoton = boton('', `Guardar ${this.modulo.singular}`, 'save', 'button-primary');
         delete this.guardarBoton.dataset.accion;
         this.guardarBoton.type = 'submit';
@@ -158,6 +167,18 @@ export class CrudView {
         if (errorCatalogo) acciones.append(boton('reintentar-catalogo', this.modulo.recargarCatalogo ?? 'Recargar opciones'));
         formulario.append(campos, acciones);
         this.panel.replaceChildren(formulario);
+    }
+
+    filtrarOpciones(control, campo, origen, valorOrigen) {
+        const actual = control.value;
+        const grupo = origen.opciones.find(opcion => opcion.valor === valorOrigen)?.grupo;
+        const visibles = grupo === undefined ? [] : campo.opciones.filter(opcion => opcion.grupo === grupo);
+        const indicacion = !valorOrigen
+            ? `Selecciona primero ${origen.etiqueta.toLowerCase()}`
+            : visibles.length ? 'Selecciona una opción' : campo.sinOpcionesFiltradas ?? 'No hay opciones disponibles';
+        control.replaceChildren(new Option(indicacion, ''), ...visibles.map(opcion => new Option(opcion.etiqueta, opcion.valor)));
+        control.value = visibles.some(opcion => opcion.valor === actual) ? actual : '';
+        control.disabled = Boolean(campo.deshabilitada) || visibles.length === 0;
     }
 
     valoresFormulario() {
