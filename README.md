@@ -8,6 +8,18 @@ instructores, cursos, matrículas y calificaciones. Su objetivo es organizar el
 flujo académico desde la creación de un programa hasta el registro del resultado
 de una matrícula.
 
+## Funcionalidades
+
+- Registro, consulta, edición y eliminación en los siete módulos académicos.
+- Validación de formato en documentos, nombres, códigos de programa y números de
+  ficha, con rechazo de registros duplicados.
+- Reglas entre registros: bloqueo de eliminaciones con registros relacionados,
+  matrículas limitadas a los cursos de la ficha del aprendiz y una calificación
+  por matrícula.
+- Formularios con ejemplos en los campos y aviso al salir con cambios sin guardar.
+- Listados con búsqueda, orden por columna y número de registros.
+- Modo claro y oscuro, y diseño adaptado a pantallas móviles.
+
 ## Tecnologías
 
 - HTML, CSS y JavaScript nativo con módulos ES.
