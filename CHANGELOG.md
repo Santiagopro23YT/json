@@ -14,6 +14,10 @@ commits del repositorio.
   configuración de cada campo y el error de conexión muestra la URL real de la API.
 - **Manifiesto del servidor.** Se añadió la descripción y se retiró la entrada
   `main`, que apuntaba a un archivo inexistente.
+- **Barra superior simplificada.** Se retiró el ícono de usuario, que no tenía
+  ninguna función y aparentaba ser un botón.
+- **Arquitectura documentada.** Se describieron la configuración de los campos,
+  las reglas de formato y el filtro de cursos en matrículas.
 
 ## 2026-11-25
 
