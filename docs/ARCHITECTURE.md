@@ -8,13 +8,14 @@ origen y persiste los registros en [`server/db.json`](../server/db.json).
 
 | Ruta | Responsabilidad |
 |---|---|
-| `public/index.html` y `public/app.js` | Estructura HTML, inicialización, registro de pantallas y coordinación de la navegación por fragmentos como `/#aprendices`. |
+| `public/index.html` y `public/app.js` | Estructura HTML, inicialización, registro de pantallas y coordinación de la navegación por fragmentos como `/#aprendices`. También avisa si se abandona un formulario con cambios sin guardar. |
+| `public/tema_inicial.js` | Script bloqueante del `<head>` que aplica el modo claro u oscuro antes de pintar la página, según la elección guardada o la preferencia del sistema. |
 | `public/config/` | Configuración del aplicativo, registro de módulos y valores de catálogo compartidos. La URL de la API se obtiene de `window.location.origin`. |
 | `public/models/` | Reglas por entidad y lógica compartida de consultas, escritura, validación de referencias y dependencias entre registros. |
 | `public/controllers/` | Coordinación de vistas y modelos. El controlador CRUD compartido procesa eventos, valida formularios y coordina respuestas y errores. |
-| `public/views/` | Formularios, listados, detalles, confirmaciones y mensajes. Incluye las vistas del Dashboard y de navegación. |
+| `public/views/` | Formularios, listados con búsqueda y orden, detalles, confirmaciones, estados vacíos y mensajes. Incluye las vistas del Dashboard (con el número de registros por módulo), de navegación y del selector de tema (`tema_view.js`). |
 | `public/services/` | Cliente HTTP compartido para las peticiones a JSON Server y el tratamiento de errores. |
-| `public/utils/` y `public/assets/` | Utilidades del DOM, reglas de formato reutilizables (`formatos.js`) y recursos estáticos como estilos, logo e iconos. |
+| `public/utils/` y `public/assets/` | Utilidades del DOM, reglas de formato reutilizables (`formatos.js`) y recursos estáticos como estilos, logo e iconos. Los íconos se dibujan como máscara CSS para tomar el color del texto. |
 | `server/` | Manifiesto de npm, archivo de bloqueo y base JSON. El comando de arranque sirve `public/` como directorio estático. |
 
 Cada módulo académico tiene un `modulo_model.js`, un
@@ -42,6 +43,20 @@ estas propiedades:
 | `grupo(registro)` | En un selector, calcula el grupo de cada opción a partir del registro relacionado. |
 | `filtradoPor` | En un selector, muestra solo las opciones del mismo grupo que la opción elegida en el campo indicado. |
 | `mensajeFiltro` y `sinOpcionesFiltradas` | Mensaje si la selección no coincide con el grupo y texto cuando no hay opciones para el grupo. |
+| `ejemplo` | Texto de ejemplo (placeholder) de un campo de texto. Puede ser una función que recibe los valores del formulario. |
+| `ejemploSegun` | Campo cuyo cambio actualiza el ejemplo, como el tipo de documento para el número de documento. |
+| `indicacion` | Primera opción de un selector, por ejemplo "Selecciona la ficha del aprendiz". |
+
+Cada vista define además `ayudaVacio`, la frase que acompaña al estado vacío
+del listado. Los campos opcionales muestran "(opcional)" junto a su etiqueta.
+
+## Apariencia
+
+Los colores, espaciados y radios se definen como variables en `:root` dentro de
+`styles.css`. El modo oscuro redefine los colores bajo
+`:root[data-tema="oscuro"]`. El botón de la barra superior alterna el modo y
+guarda la elección en el navegador; sin elección guardada, el aplicativo sigue
+la preferencia del sistema.
 
 Reglas de formato vigentes:
 
