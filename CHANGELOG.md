@@ -3,25 +3,25 @@
 Los cambios se agrupan por su fecha en Git. Los identificadores corresponden a
 commits del repositorio.
 
-## Sin publicar
-
-- **Formularios más claros.** Ejemplos dentro de los campos, indicaciones
-  específicas en los selectores, marca "(opcional)" y borde destacado al enfocar.
-- **Listados.** Búsqueda, orden por columna, número de registros, acciones de
-  fila solo con ícono y estados vacíos con botón para registrar.
-- **Avisos.** Íconos en los mensajes de éxito y error, confirmación de
-  eliminación en rojo, mensajes de eliminación bloqueada con la cantidad de
-  registros relacionados y aviso al salir de un formulario con cambios.
-- **Navegación.** Ruta "Módulo › Pantalla" en la barra superior y número de
-  registros en las tarjetas del inicio.
-- **Apariencia.** Colores, espaciados y grosores de letra unificados en
-  variables; íconos que toman el color del texto; logo optimizado de 602 KB a
-  6 KB.
-- **Modo oscuro.** Botón en la barra superior para elegir entre modo claro y
-  oscuro, con la preferencia del sistema como valor inicial.
-
 ## 2026-11-29
 
+- **`ee4163a` · Documentación de la interfaz.** Se describieron las propiedades
+  de ejemplo, indicación y ayuda de los campos, las variables de apariencia y el
+  selector de modo.
+- **`6c13ec7` · Modo oscuro.** Botón en la barra superior para elegir entre modo
+  claro y oscuro. La elección se recuerda y, sin elección guardada, se usa la
+  preferencia del sistema. El logo se muestra en blanco en el modo oscuro.
+- **`87b4516` · Formularios, listados y navegación.** Ejemplos dentro de los
+  campos, indicaciones en los selectores y marca "(opcional)". Búsqueda, orden
+  por columna, número de registros, acciones de fila con ícono y estados vacíos
+  con botón para registrar. Ruta "Módulo › Pantalla" en la barra superior,
+  contadores en el inicio, aviso al salir de un formulario con cambios, avisos
+  con íconos y confirmación de eliminación en rojo. Colores, espaciados,
+  grosores de letra e íconos unificados en variables y máscaras CSS.
+- **`ea94fe3` · Eliminaciones bloqueadas más claras.** Los mensajes indican
+  cuántos registros relacionados impiden eliminar y qué hacer para continuar.
+- **`cdb6766` · Logo optimizado.** El logo pasó de 602 KB a 6 KB sin pérdida
+  visible.
 - **`00c742c` · Arquitectura documentada.** Se describieron la configuración de
   los campos, las reglas de formato y el filtro de cursos en matrículas.
 - **`6c9cb36` · Barra superior simplificada.** Se retiró el ícono de usuario,

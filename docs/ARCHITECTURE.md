@@ -84,8 +84,10 @@ elegir un aprendiz y luego muestra solo los cursos de su ficha.
 | Matrícula | Relaciona un aprendiz y un curso de la misma ficha mediante `aprendizId` y `cursoId`. La pareja es única. |
 | Calificación | Referencia una matrícula mediante `matriculaId`. Se permite una calificación por matrícula, con resultado Aprobado o No aprobado y observación opcional. |
 
-La aplicación bloquea eliminaciones cuando existen registros dependientes.
-Una matrícula impide cambiar la ficha del aprendiz o del curso. Si la
+La aplicación bloquea eliminaciones cuando existen registros dependientes. El
+mensaje indica cuántos registros relacionados lo impiden y qué hacer para
+continuar; cada modelo lo define en `dependencias`, como texto o como una
+función que recibe esa cantidad. Una matrícula impide cambiar la ficha del aprendiz o del curso. Si la
 matrícula tiene una calificación, también se bloquea su reasignación. La
 matrícula asociada a una calificación se conserva durante la edición.
 

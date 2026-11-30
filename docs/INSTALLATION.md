@@ -42,6 +42,7 @@ Para consultar las dependencias entre registros, revisa la
 | El puerto 3000 está ocupado | Si el aplicativo ya está funcionando, usa la instancia existente. Si el puerto lo ocupa otro proceso, ciérralo antes de volver a iniciar. |
 | La interfaz se abrió como archivo local | Abre `http://localhost:3000/` con el servidor en ejecución. Los módulos y la API se cargan por HTTP. |
 | El selector de fichas aparece vacío | Registra primero un programa y una ficha asociada. |
+| Git marca `server/db.json` como modificado | JSON Server reescribe el archivo al arrancar y al guardar registros, aunque solo cambien los saltos de línea. Detén el servidor y ejecuta `git restore server/db.json` para descartar el cambio. No incluyas `db.json` en un commit salvo que quieras guardar sus datos a propósito. |
 
 Para comprobar el arranque, abre el Dashboard y entra a un módulo. Si la base
 está vacía, el listado correspondiente mostrará su estado vacío.
