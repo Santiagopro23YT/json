@@ -12,9 +12,15 @@ function ruta(coleccion, id) {
     return id == null ? `/${coleccion}` : `/${coleccion}/${encodeURIComponent(id)}`;
 }
 
+export function cantidad(n, singular, plural) {
+    return `${n} ${n === 1 ? singular : plural}`;
+}
+
+// El mensaje puede ser un texto o una función que recibe cuántos registros dependen del actual.
 export async function impedirSiHayRelacion(api, coleccion, campo, id, mensaje) {
     const registros = await api(ruta(coleccion));
-    if (registros.some(registro => mismoId(registro[campo], id))) throw new Error(mensaje);
+    const relacionados = registros.filter(registro => mismoId(registro[campo], id)).length;
+    if (relacionados) throw new Error(typeof mensaje === 'function' ? mensaje(relacionados) : mensaje);
 }
 
 function serializarEscritura(operacion) {
