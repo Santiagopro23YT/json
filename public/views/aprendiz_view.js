@@ -1,8 +1,12 @@
-import { identificacion, nombrePersona, documento } from './identificacion_view.js';
+import { crearIdentificacion, nombrePersona, documento } from './identificacion_view.js';
 
 export const aprendizVista = {
     nombre: 'Aprendices', singular: 'aprendiz', articulo: 'el', icono: 'users-round', descripcion: 'Registros de aprendices y fichas',
-    campos: [...identificacion, { nombre: 'fichaId', etiqueta: 'Ficha de formación' }],
+    ayudaVacio: 'Cada aprendiz pertenece a una ficha de formación.',
+    campos: [
+        ...crearIdentificacion({ documento: '1001234567', nombres: 'Juan David', apellidos: 'Pérez López' }),
+        { nombre: 'fichaId', etiqueta: 'Ficha de formación', indicacion: 'Selecciona la ficha del aprendiz' },
+    ],
     etiqueta: nombrePersona,
     columnas: [
         ['Aprendiz', nombrePersona], ['Documento', documento],
