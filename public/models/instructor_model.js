@@ -1,6 +1,9 @@
+import { cantidad } from './academico_model.js';
+
 export const instructorModelo = {
     singular: 'instructor',
     unico: ['tipoDocumento', 'numeroDocumento'],
     duplicado: 'Ya existe un instructor con este tipo y número de documento.',
-    dependencias: [['cursos', 'instructorId', 'El instructor está asignado a un curso.']],
+    dependencias: [['cursos', 'instructorId', n =>
+        `El instructor está asignado a ${cantidad(n, 'curso', 'cursos')}. Asigna otro instructor a ${n === 1 ? 'ese curso' : 'esos cursos'} primero.`]],
 };

@@ -5,7 +5,7 @@ export const matriculaModelo = {
     referencias: { aprendizId: 'aprendices', cursoId: 'cursos' },
     unico: ['aprendizId', 'cursoId'],
     duplicado: 'El aprendiz ya está matriculado en este curso.',
-    dependencias: [['calificaciones', 'matriculaId', 'La matrícula tiene una calificación asociada.']],
+    dependencias: [['calificaciones', 'matriculaId', 'La matrícula tiene una calificación asociada. Elimina la calificación primero.']],
     async validar({ datos, anterior, referencias, api }) {
         const { aprendizId: aprendiz, cursoId: curso } = referencias;
         if (!mismoId(aprendiz.fichaId, curso.fichaId)) {

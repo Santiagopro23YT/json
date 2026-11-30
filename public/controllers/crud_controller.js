@@ -16,6 +16,10 @@ export class CrudController {
         return !this.signal.aborted;
     }
 
+    get haySinGuardar() {
+        return this.activo && this.vista.haySinGuardar;
+    }
+
     async actuar(accion, id) {
         if (this.ocupado || !this.activo) return;
         this.ocupado = true;
@@ -205,7 +209,7 @@ export function crearModuloCrud(id, reglas, vista) {
         montar(contenedor, signal, entidades, presentacion) {
             const modelo = new AcademicoModel(id, entidades);
             const interfaz = new CrudView(contenedor, vista, modelo.referencias, presentacion);
-            new CrudController(modelo, interfaz, signal);
+            return new CrudController(modelo, interfaz, signal);
         },
     };
 }

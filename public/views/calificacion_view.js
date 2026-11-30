@@ -7,10 +7,14 @@ const resultado = valor => RESULTADOS.find(opcion => opcion.valor === valor)?.et
 
 export const calificacionVista = {
     nombre: 'Calificaciones', singular: 'calificación', articulo: 'la', icono: 'clipboard-check', descripcion: 'Resultados académicos',
+    ayudaVacio: 'Cada matrícula puede tener una calificación.',
     campos: [
-        { nombre: 'matriculaId', etiqueta: 'Matrícula', fija: true },
-        { nombre: 'resultado', etiqueta: 'Resultado', opciones: RESULTADOS },
-        { nombre: 'observacion', etiqueta: 'Observación', opcional: true, multilinea: true, maxLongitud: 500 },
+        { nombre: 'matriculaId', etiqueta: 'Matrícula', fija: true, indicacion: 'Selecciona la matrícula' },
+        { nombre: 'resultado', etiqueta: 'Resultado', opciones: RESULTADOS, indicacion: 'Selecciona el resultado' },
+        {
+            nombre: 'observacion', etiqueta: 'Observación', opcional: true, multilinea: true, maxLongitud: 500,
+            ejemplo: 'Excelente desempeño',
+        },
     ],
     etiqueta: (registro, catalogos, describir) => describir('matriculas', registro.matriculaId, catalogos),
     columnas: [

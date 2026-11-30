@@ -3,6 +3,7 @@ import { modulos } from './config/modulos.js';
 import { mostrarDashboard } from './views/dashboard_view.js';
 import { NavegacionView } from './views/navegacion_view.js';
 import { crearPresentacion } from './views/presentacion.js';
+import { TemaView } from './views/tema_view.js';
 
 const contenido = document.querySelector('#contenido');
 const entidades = Object.fromEntries(modulos.map(({ id, reglas }) => [id, reglas]));
@@ -20,12 +21,16 @@ const inicio = {
     id: 'inicio',
     nombre: 'Inicio',
     icono: 'house',
-    renderizar: () => mostrarDashboard(contenido, seccionesModulo),
+    renderizar: signal => mostrarDashboard(contenido, seccionesModulo, signal),
 };
 const secciones = [inicio, ...seccionesModulo];
 const navegacion = new NavegacionView(document, contenido, secciones);
+new TemaView(document);
+
+const MENSAJE_SIN_GUARDAR = 'Tienes cambios sin guardar. ¿Quieres salir de todos modos?';
 
 let seccionActiva;
+let controlador;
 let ciclo;
 
 function navegar() {
@@ -33,15 +38,24 @@ function navegar() {
     const seccion = secciones.find(({ id }) => id === destino) ?? inicio;
     if (seccionActiva === seccion) return;
 
+    // Si hay un formulario con cambios, se pide confirmación y se restaura la dirección si el usuario se queda.
+    if (controlador?.haySinGuardar && !confirm(MENSAJE_SIN_GUARDAR)) {
+        history.replaceState(null, '', `#${seccionActiva.id}`);
+        return;
+    }
+
     const huboSeccion = Boolean(seccionActiva);
     ciclo?.abort();
     ciclo = new AbortController();
     seccionActiva = seccion;
     document.title = `${seccion.nombre} | ${NOMBRE_SISTEMA}`;
     navegacion.activar(seccion);
-    seccion.renderizar(ciclo.signal);
+    controlador = seccion.renderizar(ciclo.signal);
     if (huboSeccion) contenido.focus();
 }
 
 window.addEventListener('hashchange', navegar);
+window.addEventListener('beforeunload', evento => {
+    if (controlador?.haySinGuardar) evento.preventDefault();
+});
 navegar();
