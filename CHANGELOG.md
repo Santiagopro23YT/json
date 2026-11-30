@@ -3,6 +3,14 @@
 Los cambios se agrupan por su fecha en Git. Los identificadores corresponden a
 commits del repositorio.
 
+## Sin publicar
+
+- **Mensajes corregidos.** Los avisos de cambio de ficha indican la cantidad
+  real de matrículas, los mensajes "Selecciona…" y "Selecciona primero…" llevan
+  artículo, cada módulo tiene su aviso de registro seleccionado no disponible y
+  las etiquetas de los botones de fila para lectores de pantalla nombran el
+  tipo de registro.
+
 ## 2026-11-29
 
 - **`ee4163a` · Documentación de la interfaz.** Se describieron las propiedades

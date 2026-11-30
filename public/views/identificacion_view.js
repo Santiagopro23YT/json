@@ -15,7 +15,7 @@ export function crearIdentificacion({ documento, nombres, apellidos }) {
     return [
         {
             nombre: 'tipoDocumento', etiqueta: 'Tipo de documento', opciones: seleccionDocumento,
-            indicacion: 'Selecciona el tipo de documento',
+            indicacion: 'Selecciona el tipo de documento', conArticulo: 'el tipo de documento',
         },
         {
             nombre: 'numeroDocumento', etiqueta: 'Número de documento', mayusculas: true, sinOrtografia: true,
