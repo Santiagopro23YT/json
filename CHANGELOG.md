@@ -5,6 +5,10 @@ commits del repositorio.
 
 ## 2026-11-30
 
+- **`c54a663` · Plantilla de datos excluida.** Se añadió `plantilla.txt` a
+  `.gitignore` para no publicar los datos de ejemplo locales.
+- **`cd4a293` · Historial fechado.** Se registró la corrección de mensajes con
+  su fecha e identificadores y se añadió la entrada del commit `2ba280b`.
 - **`39dff19` · Documentación de los mensajes.** Se describieron las
   propiedades `conArticulo` y `mensajeReferencia` de los campos y modelos.
 - **`35e16e6` · Mensajes corregidos.** Los avisos de cambio de ficha indican la

@@ -27,10 +27,30 @@ El propietario puede autorizar publicaciones directas en `dev`. Consulta las
 - Para una mejora, explica la necesidad, el alcance y el resultado esperado.
 - Usa datos ficticios en ejemplos y capturas.
 
+## Pruebas con datos aislados
+
+Verifica los cambios con una copia de la base de datos fuera del repositorio,
+para no dejar datos de prueba en `server/db.json` ni publicarlos por error.
+
+1. Copia `server/db.json` en una carpeta fuera del repositorio.
+2. Desde `server/`, arranca JSON Server con esa copia y la interfaz del
+   repositorio, en un puerto libre:
+
+   ```text
+   npx json-server <ruta-de-la-copia>/db.json --host localhost --port 3001 --static ../public
+   ```
+
+3. Abre `http://localhost:3001/`, realiza las pruebas y elimina la copia al
+   terminar.
+
+Si `server/db.json` aparece modificado, consulta la
+[solución de problemas](docs/INSTALLATION.md#solución-de-problemas).
+
 ## Pull Requests
 
-- Resume el propósito y los puntos clave del cambio. Referencia el Issue si existe.
-- Indica qué verificaciones ejecutaste y cuáles quedaron pendientes.
+- Usa en la descripción dos secciones: **Objetivo**, con una frase sobre qué se
+  integra y en qué rama, y **Cambios incorporados**, con un punto breve por
+  cambio. No incluyas verificaciones ni pendientes. Referencia el Issue si existe.
 - Comprueba que los archivos incluidos correspondan al alcance y que la rama
   de destino sea la correcta.
 - Atiende las observaciones de revisión antes de integrar el cambio.
