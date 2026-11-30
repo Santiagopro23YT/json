@@ -3,10 +3,13 @@ export const matriculaVista = {
     ayudaVacio: 'Una matrícula inscribe a un aprendiz en un curso de su ficha.',
     campos: [
         // Los cursos se filtran por la ficha del aprendiz seleccionado.
-        { nombre: 'aprendizId', etiqueta: 'Aprendiz', grupo: registro => registro.fichaId, indicacion: 'Selecciona el aprendiz' },
+        {
+            nombre: 'aprendizId', etiqueta: 'Aprendiz', grupo: registro => registro.fichaId,
+            indicacion: 'Selecciona el aprendiz', conArticulo: 'el aprendiz',
+        },
         {
             nombre: 'cursoId', etiqueta: 'Curso', grupo: registro => registro.fichaId, filtradoPor: 'aprendizId',
-            indicacion: 'Selecciona el curso',
+            indicacion: 'Selecciona el curso', conArticulo: 'el curso',
             sinOpcionesFiltradas: 'No hay cursos en la ficha de este aprendiz',
             mensajeFiltro: 'Selecciona un curso de la ficha del aprendiz.',
         },

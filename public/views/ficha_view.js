@@ -8,7 +8,10 @@ export const fichaVista = {
             nombre: 'numero', etiqueta: 'Número de ficha', numerico: true, maxLongitud: 10,
             formato: patron(/^\d+$/, 'Ingresa un número de ficha con solo dígitos.'), ejemplo: '3407799',
         },
-        { nombre: 'programaId', etiqueta: 'Programa de formación', indicacion: 'Selecciona el programa de la ficha' },
+        {
+            nombre: 'programaId', etiqueta: 'Programa de formación', indicacion: 'Selecciona el programa de la ficha',
+            conArticulo: 'el programa de formación',
+        },
     ],
     etiqueta: (registro, catalogos, describir) => `${registro.numero} — ${describir('programas', registro.programaId, catalogos)}`,
     columnas: [['Ficha', registro => registro.numero], ['Programa', (registro, catalogos, describir) => describir('programas', registro.programaId, catalogos)]],

@@ -9,8 +9,14 @@ export const calificacionVista = {
     nombre: 'Calificaciones', singular: 'calificación', articulo: 'la', icono: 'clipboard-check', descripcion: 'Resultados académicos',
     ayudaVacio: 'Cada matrícula puede tener una calificación.',
     campos: [
-        { nombre: 'matriculaId', etiqueta: 'Matrícula', fija: true, indicacion: 'Selecciona la matrícula' },
-        { nombre: 'resultado', etiqueta: 'Resultado', opciones: RESULTADOS, indicacion: 'Selecciona el resultado' },
+        {
+            nombre: 'matriculaId', etiqueta: 'Matrícula', fija: true,
+            indicacion: 'Selecciona la matrícula', conArticulo: 'la matrícula',
+        },
+        {
+            nombre: 'resultado', etiqueta: 'Resultado', opciones: RESULTADOS,
+            indicacion: 'Selecciona el resultado', conArticulo: 'el resultado',
+        },
         {
             nombre: 'observacion', etiqueta: 'Observación', opcional: true, multilinea: true, maxLongitud: 500,
             ejemplo: 'Excelente desempeño',
