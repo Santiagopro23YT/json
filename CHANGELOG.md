@@ -3,16 +3,21 @@
 Los cambios se agrupan por su fecha en Git. Los identificadores corresponden a
 commits del repositorio.
 
-## Sin publicar
+## 2026-11-30
 
-- **Mensajes corregidos.** Los avisos de cambio de ficha indican la cantidad
-  real de matrículas, los mensajes "Selecciona…" y "Selecciona primero…" llevan
-  artículo, cada módulo tiene su aviso de registro seleccionado no disponible y
-  las etiquetas de los botones de fila para lectores de pantalla nombran el
-  tipo de registro.
+- **`39dff19` · Documentación de los mensajes.** Se describieron las
+  propiedades `conArticulo` y `mensajeReferencia` de los campos y modelos.
+- **`35e16e6` · Mensajes corregidos.** Los avisos de cambio de ficha indican la
+  cantidad real de matrículas, los mensajes "Selecciona…" y "Selecciona
+  primero…" llevan artículo, cada módulo tiene su aviso de registro seleccionado
+  no disponible y las etiquetas de los botones de fila para lectores de pantalla
+  nombran el tipo de registro.
 
 ## 2026-11-29
 
+- **`2ba280b` · Historial y guías completados.** Se fecharon las mejoras de
+  interfaz, se explicó cómo descartar los cambios de JSON Server en `db.json` y
+  se documentó que el bloqueo de eliminaciones informa la cantidad.
 - **`ee4163a` · Documentación de la interfaz.** Se describieron las propiedades
   de ejemplo, indicación y ayuda de los campos, las variables de apariencia y el
   selector de modo.
